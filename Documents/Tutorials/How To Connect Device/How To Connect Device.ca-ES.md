@@ -1,4 +1,4 @@
-# Com connectar Wsa
+# Ho To Connect Wsa
 ####
 1. <0><0><0><0></li> 
    
