@@ -46,8 +46,8 @@ namespace AAPTForNet.Models
             "Upside Down Cake",
             "Vanilla Ice Cream",
             "Baklava",
-            "X",
-            "Y",
+            "Cinnamon Bun",
+            "Daifuku",
             "Z",
             "Hello from 2022!"  // API level 40
         ];

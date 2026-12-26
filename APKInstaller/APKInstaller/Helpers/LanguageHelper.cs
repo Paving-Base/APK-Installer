@@ -85,9 +85,9 @@ namespace APKInstaller.Helpers
             "ug-arab, ug-cn, ug-cyrl, ug-latn",
             "uk, uk-ua",
             "vi, vi-vn",
-            "zh-Hans, zh-cn, zh-hans-cn, zh-sg, zh-hans-sg",
-            "zh-Latn, zh-latn-pinyin, zh-latn-cn, zh-latn-sg",
-            "zh-Hant, zh-hk, zh-mo, zh-tw, zh-hant-hk, zh-hant-mo, zh-hant-tw"
+            "zh, zh-hans, zh-cn, zh-hans-cn, zh-sg, zh-hans-sg",
+            "zh-latn, zh-latn-pinyin, zh-latn-cn, zh-latn-sg",
+            "zh-hant, zh-hk, zh-mo, zh-tw, zh-hant-hk, zh-hant-mo, zh-hant-tw"
         ];
 
         public static ImmutableArray<CultureInfo> SupportCultures { get; } = [.. SupportLanguages.Select(x => new CultureInfo(x))];

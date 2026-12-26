@@ -10,6 +10,7 @@ trigger:
       - perview
   paths:
     include:
+      - azure-pipelines.yml
       - APKInstaller/**
 
 pr:
@@ -17,9 +18,6 @@ pr:
     include:
       - main
       - perview
-  paths:
-    include:
-      - APKInstaller/**
 
 pool:
   vmImage: windows-2025-vs2026
@@ -35,7 +33,7 @@ steps:
     displayName: Setup .NET Core App
     inputs:
       packageType: sdk
-      version: 10.0.x
+      version: 11.0.x
 
   - task: VSBuild@1
     displayName: Restore Solution

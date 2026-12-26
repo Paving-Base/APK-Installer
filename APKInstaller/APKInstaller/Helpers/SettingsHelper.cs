@@ -8,6 +8,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
@@ -141,37 +142,53 @@ namespace APKInstaller.Helpers
 
     public class SystemTextJsonObjectSerializer : IObjectSerializer
     {
-        public string Serialize<T>(T value) => value switch
+        public string Serialize<T>(T value)
         {
-            bool => JsonSerializer.Serialize(value, SourceGenerationContext.Default.Boolean),
-            string => JsonSerializer.Serialize(value, SourceGenerationContext.Default.String),
-            DateTime => JsonSerializer.Serialize(value, SourceGenerationContext.Default.DateTime),
-            DeviceData => JsonSerializer.Serialize(value, SourceGenerationContext.Default.DeviceData),
-            ElementTheme => JsonSerializer.Serialize(value, SourceGenerationContext.Default.ElementTheme),
-            BackdropType => JsonSerializer.Serialize(value, SourceGenerationContext.Default.BackdropType),
-#if DEBUG
-            _ => JsonSerializer.Serialize(value)
-#else
-            _ => value?.ToString(),
-#endif
-        };
+            try
+            {
+                return value switch
+                {
+                    bool => JsonSerializer.Serialize(value, SourceGenerationContext.Default.Boolean),
+                    string => JsonSerializer.Serialize(value, SourceGenerationContext.Default.String),
+                    DateTime => JsonSerializer.Serialize(value, SourceGenerationContext.Default.DateTime),
+                    DeviceData => JsonSerializer.Serialize(value, SourceGenerationContext.Default.DeviceData),
+                    ElementTheme => JsonSerializer.Serialize(value, SourceGenerationContext.Default.ElementTheme),
+                    BackdropType => JsonSerializer.Serialize(value, SourceGenerationContext.Default.BackdropType),
+                    _ => JsonSerializer.Serialize(value, typeof(T), SourceGenerationContext.Default)
+                };
+            }
+            catch (Exception ex)
+            {
+                SettingsHelper.LogManager.GetLogger(nameof(SystemTextJsonObjectSerializer)).Error(ex.ExceptionToMessage(), ex);
+                return string.Empty;
+            }
+        }
 
         public T Deserialize<T>([StringSyntax(StringSyntaxAttribute.Json)] string value)
         {
             if (string.IsNullOrEmpty(value)) { return default; }
             Type type = typeof(T);
-            return type == typeof(bool) ? Deserialize(value, SourceGenerationContext.Default.Boolean)
-                : type == typeof(string) ? Deserialize(value, SourceGenerationContext.Default.String)
-                : type == typeof(DateTime) ? Deserialize(value, SourceGenerationContext.Default.DateTime)
-                : type == typeof(DeviceData) ? Deserialize(value, SourceGenerationContext.Default.DeviceData)
-                : type == typeof(ElementTheme) ? Deserialize(value, SourceGenerationContext.Default.ElementTheme)
-                : type == typeof(BackdropType) ? Deserialize(value, SourceGenerationContext.Default.BackdropType)
-#if DEBUG
-                : JsonSerializer.Deserialize<T>(value);
-#else
-                : default;
-#endif
-            static T Deserialize<TValue>([StringSyntax(StringSyntaxAttribute.Json)] string json, JsonTypeInfo<TValue> jsonTypeInfo) => JsonSerializer.Deserialize(json, jsonTypeInfo) is T value ? value : default;
+            try
+            {
+                return type == typeof(bool) ? Deserialize(value, SourceGenerationContext.Default.Boolean)
+                    : type == typeof(string) ? Deserialize(value, SourceGenerationContext.Default.String)
+                    : type == typeof(DateTime) ? Deserialize(value, SourceGenerationContext.Default.DateTime)
+                    : type == typeof(DeviceData) ? Deserialize(value, SourceGenerationContext.Default.DeviceData)
+                    : type == typeof(ElementTheme) ? Deserialize(value, SourceGenerationContext.Default.ElementTheme)
+                    : type == typeof(BackdropType) ? Deserialize(value, SourceGenerationContext.Default.BackdropType)
+                    : JsonSerializer.Deserialize(value, type, SourceGenerationContext.Default) is T result ? result : default;
+                [MethodImpl(MethodImplOptions.AggressiveInlining)]
+                static T Deserialize<TValue>([StringSyntax(StringSyntaxAttribute.Json)] string json, JsonTypeInfo<TValue> jsonTypeInfo)
+                {
+                    TValue value = JsonSerializer.Deserialize(json, jsonTypeInfo);
+                    return Unsafe.As<TValue, T>(ref value);
+                }
+            }
+            catch (Exception ex)
+            {
+                SettingsHelper.LogManager.GetLogger(nameof(SystemTextJsonObjectSerializer)).Error(ex.ExceptionToMessage(), ex);
+                return default;
+            }
         }
     }
 

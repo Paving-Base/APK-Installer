@@ -34,6 +34,7 @@ body:
       label: App version
       description: Specify the version of APK Installer you're using.
       options:
+        - Latest Source
         - 0.1.28
         - 0.1.27
         - 0.1.26
@@ -70,10 +71,14 @@ body:
       description: Which Windows versions did you see the issue on?
       options:
         - Insider Build (xxxxx)
+        - Windows 11 version 26H1 (28000)
+        - Windows 11 version 26H2 (26300, 2026 Update)
+        - Windows 11 version 25H2 (26200, 2025 Update)
         - Windows 11 version 24H2 (26100, 2024 Update)
         - Windows 11 version 23H2 (22631, November 2023 Update)
         - Windows 11 version 22H2 (22621, 2022 Update)
         - Windows 11 version 21H2 (22000)
+        - Windows 10 version 21H2 (20348, Server 2022)
         - Windows 10 version 22H2 (19045, 2022 Update)
         - Windows 10 version 21H2 (19044, November 2021 Update)
         - Windows 10 version 21H1 (19043, May 2021 Update)

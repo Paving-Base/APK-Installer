@@ -84,6 +84,3 @@ An Android Application Installer for Windows
 ## 鸣谢
 - 所有为 APK Installer 做出贡献的同志们
 - **铺路尚未成功，同志仍需努力！**
-
-## Star 数量统计
-[![Star 数量统计](https://starchart.cc/Paving-Base/APK-Installer.svg?variant=adaptive)](https://github.com/Paving-Base/APK-Installer/stargazers "Star 数量统计")

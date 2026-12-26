@@ -80,6 +80,3 @@ An Android Application Installer for Windows
 ## Special thanks to
 - All people who contributed to the APK Installer project ❤️
 - **Paving the road has not been successful, comrades still need to work hard!**
-
-## GitHub repo stars statistics
-[![Star statistics](https://starchart.cc/Paving-Base/APK-Installer.svg?variant=adaptive)](https://github.com/Paving-Base/APK-Installer/stargazers "Star statistics")

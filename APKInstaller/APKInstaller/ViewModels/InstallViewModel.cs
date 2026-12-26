@@ -1679,12 +1679,12 @@ namespace APKInstaller.ViewModels
                 switch (ApkInfo)
                 {
                     case { IsSplit: true } when IsUploadAPK:
-                        await client.InstallMultiplePackageAsync(_device, [ApkInfo.FullPath], ApkInfo.PackageName, OnInstallProgressChanged, default, "-r", "-t");
+                        await client.InstallMultiplePackageAsync(_device, (string[])[ApkInfo.FullPath], ApkInfo.PackageName, OnInstallProgressChanged, default, "-r", "-t");
                         break;
                     case { IsSplit: true }:
                         await using (FileStream apk = File.Open(ApkInfo.FullPath, FileMode.Open, FileAccess.Read))
                         {
-                            await client.InstallMultipleAsync(_device, [apk], ApkInfo.PackageName, OnInstallProgressChanged, default, "-r", "-t");
+                            await client.InstallMultipleAsync(_device, (FileStream[])[apk], ApkInfo.PackageName, OnInstallProgressChanged, default, "-r", "-t");
                         }
                         break;
                     case { IsBundle: true } when IsUploadAPK:
